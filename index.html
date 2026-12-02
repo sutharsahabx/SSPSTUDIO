@@ -32,13 +32,25 @@ footer{padding:28px 0;color:var(--muted);font-size:11px;border-top:1px solid var
 <div class="modal" id="buyModal"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">Secure manual checkout</div><h2 id="modalTitle">Album name</h2><p class="muted">Price: <b id="modalPrice" style="color:var(--gold2)"></b></p><div class="qr" id="qrBox">Your UPI QR code<br>will appear here</div><p class="muted" style="text-align:center">Scan this QR with any UPI app and pay the exact amount.</p><div class="notice">After payment, submit your name, email and UTR / transaction reference. The studio will verify the payment and email your Google Drive PSD download link.</div><form id="orderForm"><label>Your name</label><input name="name" required placeholder="Full name"><label>Email address</label><input name="email" type="email" required placeholder="name@example.com"><label>UPI UTR / transaction reference</label><input name="utr" required placeholder="12-digit reference / UTR"><button class="btn full" type="submit">SUBMIT PAYMENT DETAILS</button></form><p class="muted" id="formMsg"></p></div></div>
 <script>
 const products=[
- {id:1,name:"Royal Wedding Album",price:499,desc:"Elegant traditional wedding layout • PSD format"},
- {id:2,name:"Luxury Couple Album",price:599,desc:"Premium couple-focused design • PSD format"},
- {id:3,name:"Classic Wedding Album",price:399,desc:"Clean timeless album design • PSD format"}
+  {
+    id: 1,
+    name: "Your Album Design Name",
+    price: 499,
+    preview: "royal-album.jpg",
+    specs: "12×36 inch • 30 Sheets • Photoshop PSD",
+    desc: "Write a short description of your album design here."
+  }
 ];
 let current=null;
-function render(){document.getElementById('productGrid').innerHTML=products.map(p=>`<article class="product"><div class="preview"><span class="tag">PSD TEMPLATE</span><div class="spread">${p.name.replace(' Album','<br>Album')}</div></div><div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p><div class="pfoot"><span class="price">₹${p.price}</span><button class="btn buy" onclick="buy(${p.id})">BUY NOW</button></div></div></article>`).join('')}
-function buy(id){current=products.find(p=>p.id===id);document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent='₹'+current.price;document.getElementById('buyModal').classList.add('open')}
+function render(){document.getElementById('productGrid').innerHTML=prodfunction render(){
+ const grid=document.getElementById('productGrid');
+ if(!products.length){grid.innerHTML='<p class="muted">New album designs coming soon.</p>';return;}
+ grid.innerHTML=products.map(p=>`<article class="product">
+ <div class="preview"><img src="${p.preview}" alt="${p.name} preview" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"><span class="tag">PSD TEMPLATE</span></div>
+ <div class="pbody"><h3>${p.name}</h3><p><b style="color:#d9b56d">${p.specs||"Photoshop PSD"}</b><br>${p.desc}</p>
+ <div class="pfoot"><span class="price">₹${p.price}</span><button class="btn buy" onclick="buy(${p.id})">BUY NOW</button></div></div></article>`).join('');
+}
+tById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent='₹'+current.price;document.getElementById('buyModal').classList.add('open')}
 function closeModal(){document.getElementById('buyModal').classList.remove('open')}
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMsg').textContent='Your payment details have been entered. This demo is not connected to email or an order database yet. Please contact the studio to verify payment.';});
 document.getElementById('year').textContent=new Date().getFullYear();render();
